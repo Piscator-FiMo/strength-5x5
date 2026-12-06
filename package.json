@@ -1,0 +1,43 @@
+{
+  "name": "strength-training",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "icons": "node scripts/make-icons.mjs",
+    "deploy": "npm test && npm run build && firebase deploy --only hosting",
+    "deploy:preview": "npm run build && firebase hosting:channel:deploy preview --expires 7d",
+    "test:e2e:live": "PW_BASE_URL=https://strength-5x5-8t7i.web.app/ playwright test",
+    "alerts:setup": "python3 scripts/setup-alerts.py"
+  },
+  "dependencies": {
+    "barcode-detector": "^3.2.5",
+    "dexie": "^4.4.7",
+    "echarts": "^6.1.0",
+    "vue": "^3.5.47",
+    "vue-echarts": "^8.3.2",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "@vue/test-utils": "^2.6.0",
+    "fake-indexeddb": "^6.2.8",
+    "firebase-tools": "^15.38.1",
+    "happy-dom": "^21.0.4",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
+  }
+}
